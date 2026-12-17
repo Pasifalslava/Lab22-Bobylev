@@ -58,6 +58,10 @@ else
     Console.WriteLine("Слово не найдено");
 }
 
+Console.Write("\nВведите минимальную частоту (limit): ");
+int limit = Convert.ToInt32(Console.ReadLine());
+Console.WriteLine($"Количество слов с частотой >= {limit}: {CountFrequentWords(frequencies, limit)}");
+
 void PrintFrequencies(Dictionary<string, int> frequencies)
 {
     if (frequencies.Count == 0)
@@ -94,4 +98,19 @@ int SumFrequencies(Dictionary<string, int> frequencies)
     }
 
     return sum;
+}
+
+int CountFrequentWords(Dictionary<string, int> frequencies, int limit)
+{
+    int resultCount = 0;
+
+    foreach (KeyValuePair<string, int> entry in frequencies)
+    {
+        if (entry.Value >= limit)
+        {
+            resultCount++;
+        }
+    }
+
+    return resultCount;
 }
